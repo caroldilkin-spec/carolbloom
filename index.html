@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="pt-BR">
+
+<head>
+
+<meta charset="UTF-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<title>Bloom Therapy</title>
+
+<style>
+
+    body {
+
+        margin: 0;
+
+        font-family: "Poppins", sans-serif;
+
+        background: #ffd6f4;
+
+        color: #4a0032;
+
+        display: flex;
+
+        justify-content: center;
+
+        align-items: center;
+
+        height: 100vh;
+
+        text-align: center;
+
+        overflow: hidden;
+
+    }
+
+    .container {
+
+        width: 90%;
+
+        max-width: 420px;
+
+        background: white;
+
+        border-radius: 22px;
+
+        padding: 30px;
+
+        box-shadow: 0 0 25px rgba(255, 0, 128, 0.25);
+
+        animation: fadeIn 1s ease;
+
+    }
+
+    h1 {
+
+        font-weight: 700;
+
+        color: #d10073;
+
+    }
+
+    .breath-circle {
+
+        width: 120px;
+
+        height: 120px;
+
+        border-radius: 50%;
+
+        background: #ff8ecf;
+
+        margin: 25px auto;
+
+        animation: breathe 7s infinite ease-in-out;
+
+    }
+
+    @keyframes breathe {
+
+        0% { transform: scale(0.8); background:#ff93d8; }
+
+        50% { transform: scale(1.3); background:#ff5ebc; }
+
+        100% { transform: scale(0.8); background:#ff93d8; }
+
+    }
+
+    @keyframes fadeIn {
+
+        from {opacity: 0;}
+
+        to {opacity: 1;}
+
+    }
+
+    .emotions, .exercise, .final {
+
+        display: none;
+
+        animation: fadeIn 1s ease;
+
+    }
+
+    button {
+
+        cursor: pointer;
+
+        background: #ff5ebc;
+
+        border: none;
+
+        padding: 15px 20px;
+
+        font-size: 16px;
+
+        border-radius: 12px;
+
+        color: white;
+
+        font-weight: bold;
+
+        margin-top: 15px;
+
+        box-shadow: 0 5px 12px rgba(255,0,128,0.3);
+
+        transition: 0.25s;
+
+    }
+
+    button:hover {
+
+        transform: scale(1.06);
+
+        background:#ff1da3;
+
+    }
+
+    .emotion-btn {
+
+        background: #ffe6f8;
+
+        color: #a30059;
+
+        border: 2px solid #ff8acb;
+
+        width: 100%;
+
+        margin: 8px 0;
+
+    }
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- ETAPA 1 -->
+
+    <div id="step1">
+
+        <h1>Respira comigo 🌷</h1>
+
+        <div class="breath-circle"></div>
+
+        <p>Inspira... segura...  
+
+        e solta o que pesa.</p>
+
+        <button onclick="nextStep('emotions')">Continuar 💗</button>
+
+    </div>
+
+    <!-- ETAPA 2 -->
+
+    <div class="emotions" id="emotions">
+
+        <h1>Como você se sente hoje?</h1>
+
+        <button class="emotion-btn" onclick="selectEmotion('ansiosa(o)')">💙 Ansiosa(o)</button>
+
+        <button class="emotion-btn" onclick="selectEmotion('triste')">🖤 Triste</button>
+
+        <button class="emotion-btn" onclick="selectEmotion('apaixonada(o)')">❤️ Apaixonada(o)</button>
+
+        <button class="emotion-btn" onclick="selectEmotion('esperançosa(o)')">💛 Esperançosa(o)</button>
+
+        <button class="emotion-btn" onclick="selectEmotion('confusa(o)')">💚 Confusa(o)</button>
+
+        <button class="emotion-btn" onclick="selectEmotion('em transformação')">✨ Em transformação</button>
+
+    </div>
+
+    <!-- ETAPA 3 -->
+
+    <div class="exercise" id="exercise">
+
+        <h1>Um momento pra você...</h1>
+
+        <p id="exerciseText"></p>
+
+        <button onclick="nextStep('final')">Quero ouvir algo bonito 🎧</button>
+
+    </div>
+
+    <!-- ETAPA 4 -->
+
+    <div class="final" id="final">
+
+        <h1>Obrigada por confiar em mim 💗</h1>
+
+        <p>Agora deixa tua alma ouvir algo que cura...</p>
+
+        <a href="https://open.spotify.com/artist/4oZdDHHKWuTfwe5F8Bt1OS?si=7FNx4pgKRTucoQ-WRQmyyA" target="_blank">
+
+            <button>🎧 Ouvir Caroline Bloom no Spotify</button>
+
+        </a>
+
+    </div>
+
+</div>
+
+<script>
+
+    function nextStep(step) {
+
+        document.querySelectorAll('.emotions, #step1, .exercise, .final')
+
+                .forEach(el => el.style.display = 'none');
+
+        document.getElementById(step).style.display = 'block';
+
+    }
+
+    function selectEmotion(feeling) {
+
+        let text = "";
+
+        switch(feeling){
+
+            case "triste":
+
+                text = "Coloque a mão no peito. Seu coração só está tentando te proteger. Diga: Eu ainda mereço amor.";
+
+                break;
+
+            case "ansiosa(o)":
+
+                text = "Sinta seus pés no chão. A vida não exige pressa agora. Você está segura.";
+
+                break;
+
+            case "apaixonada(o)":
+
+                text = "Feche os olhos. Sorria por dentro. Você está viva, sentindo, vibrando.";
+
+                break;
+
+            case "esperançosa(o)":
+
+                text = "Respire fundo. Coisas lindas estão chegando. Você está florescendo.";
+
+                break;
+
+            case "confusa(o)":
+
+                text = "Você não precisa ter todas as respostas agora. Só precisa continuar.";
+
+                break;
+
+            case "em transformação":
+
+                text = "Mudanças podem doer, mas também libertam. Continue — o novo está te chamando.";
+
+                break;
+
+        }
+
+        document.getElementById("exerciseText").innerText = text;
+
+        nextStep('exercise');
+
+    }
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
